@@ -87,7 +87,7 @@ h1{margin:0;font-size:2.2rem;color:#6a3df0}
 <button class="game-card c3" onclick="startGame('g3')"><span class="icon">📖</span><span class="t">اِقْرَأْ وَاخْتَرْ</span><span class="d">جُمَلٌ مُضْحِكَةٌ وَأَسْئِلَةٌ سَهْلَةٌ</span><span class="st" id="stars-g3"></span></button>
 <button class="game-card c4" onclick="startGame('g4')"><span class="icon">🌟</span><span class="t">قِصَّةٌ قَصِيرَةٌ</span><span class="d">اِقْرَأِي الْقِصَّةَ وَأَجِيبِي عَنِ الْأَسْئِلَةِ</span><span class="st" id="stars-g4"></span></button>
 </div>
-<p class="parent-note">للأهل: اضغطوا على أي كلمة لسماع نطقها (حسب توفر صوت عربي في الجهاز). النجوم تُحفظ على هذا الجهاز لكل طفل.<button class="voice-test" onclick="testVoice()">🔊 اختبار الصوت</button></p>
+<p class="parent-note">للأهل: اضغطوا على أي كلمة لسماع نطقها. النجوم تُحفظ على هذا الجهاز لكل طفل.<button class="voice-test" onclick="testVoice()">🔊 اختبار الصوت</button></p>
 <div class="voice-note" id="voice-note"></div>
 </section>
 
@@ -172,6 +172,10 @@ qs:[{q:"مَاذَا زَرَعَ الْأَرْنَبُ؟",c:["جَزَرَةً
 {q:"مَنْ دَعَا الْأَرْنَبُ لِيَأْكُلَ مَعَهُ؟",c:["اَلْأَسَدَ","اَلثَّعْلَبَ","أَصْدِقَاءَهُ"],a:2}]}
 ];
 /*DATA_END*/
+/*AUDIO_MAP_START*/
+const AUDIO_MAP={"قِطَّة":"8ef74ab7abf8.mp3","كَلْب":"795bcb22483c.mp3","أَسَد":"1c5e418751ab.mp3","فِيل":"f4cac43d7d4f.mp3","حِصَان":"020df8497dbf.mp3","بَقَرَة":"81463f4a17dc.mp3","خَرُوف":"9197aa1b21a6.mp3","دَجَاجَة":"c3a24260e84e.mp3","بَطَّة":"8e5646624292.mp3","سَمَكَة":"6878ca445c14.mp3","طَائِر":"c23d2efde583.mp3","فَرَاشَة":"7eaa06a70dbf.mp3","نَحْلَة":"5853d6485c2b.mp3","أَرْنَب":"c652a391af6a.mp3","قِرْد":"2d415d04a31a.mp3","زَرَافَة":"d1a7032bfeae.mp3","سُلَحْفَاة":"193a6fb01d87.mp3","ثَعْلَب":"357b8e078d4a.mp3","دُبّ":"610a6afa4fed.mp3","بُومَة":"8ae2d3ec96d6.mp3","تُفَّاحَة":"1b2596b037b3.mp3","مَوْزَة":"b6919d772ab2.mp3","بُرْتُقَالَة":"291581e833ab.mp3","عِنَب":"76e0e1658044.mp3","بَطِيخ":"2cccd00113e6.mp3","خُبْز":"50dfd99a3974.mp3","جُبْن":"72ff9bca8d13.mp3","بَيْضَة":"ce65c0350bb5.mp3","حَلِيب":"87e72d726bfb.mp3","كَعْكَة":"9aee0be4ff86.mp3","فَرَاوِلَة":"3ecb61b53b85.mp3","جَزَرَة":"ad1a1d9f3017.mp3","طَمَاطِم":"31aa67de57fb.mp3","خِيَار":"cd0837c53e3b.mp3","لَيْمُون":"8465e9c8a4ed.mp3","شَمْس":"cf920f893dd4.mp3","قَمَر":"f921446b7e49.mp3","نَجْمَة":"2d3286633930.mp3","شَجَرَة":"70ba41852f9e.mp3","زَهْرَة":"8d9ba6a96252.mp3","بَحْر":"7d09922937ff.mp3","جَبَل":"71a7e1f1e910.mp3","مَطَر":"dad8807a0fad.mp3","ثَلْج":"55e116762ad6.mp3","نَار":"7460e9ef261f.mp3","كِتَاب":"110b12ce5d75.mp3","قَلَم":"d339e2317bde.mp3","بَاب":"6233226749a0.mp3","كُرْسِيّ":"cc3d7f4f2a80.mp3","سَيَّارَة":"e1ef97e115c5.mp3","دَرَّاجَة":"bf38345166ec.mp3","طَائِرَة":"a9ce5a6f8840.mp3","سَفِينَة":"671545ebc97a.mp3","قِطَار":"e9bcaa11e0a5.mp3","كُرَة":"87ee110707e0.mp3","سَاعَة":"acf2ba4e9287.mp3","مِفْتَاح":"5f42ab1c878f.mp3","هَاتِف":"9dfd051ea9d7.mp3","حَقِيبَة":"86d736f3cc47.mp3","نَظَّارَة":"487ee72233d1.mp3","قُبَّعَة":"33237e16b481.mp3","حِذَاء":"158f7091bf09.mp3","بَيْت":"b4766f858fd2.mp3","مَدْرَسَة":"3ad9a6ac427f.mp3","جِسْر":"0e09eab49616.mp3","اَلْقِطَّةُ تَطِيرُ فَوْقَ الْبَيْتِ بِجَنَاحَيْنِ صَغِيرَيْنِ.":"1d40a1189f67.mp3","اَلْقِطَّةُ":"1ca2df289cc4.mp3","تَطِيرُ":"68978ad5c2d2.mp3","فَوْقَ":"c80a41a48fb6.mp3","الْبَيْتِ":"75adb1e6cca4.mp3","بِجَنَاحَيْنِ":"f5252b15503f.mp3","صَغِيرَيْنِ.":"ae33bd4f1327.mp3","اَلسَّمَكَةُ تَرْكَبُ دَرَّاجَةً حَمْرَاءَ فِي الْبَحْرِ.":"7828da7c8c7e.mp3","اَلسَّمَكَةُ":"6df22a4cda43.mp3","تَرْكَبُ":"b54b253a4025.mp3","دَرَّاجَةً":"da2cc665841c.mp3","حَمْرَاءَ":"4b6e6262aba2.mp3","فِي":"eca34af797c4.mp3","الْبَحْرِ.":"0c290967d565.mp3","اَلْفِيلُ يَشْرَبُ الْحَلِيبَ بِقَشَّةٍ طَوِيلَةٍ جِدّاً.":"6b0137b15202.mp3","اَلْفِيلُ":"58d6554d7035.mp3","يَشْرَبُ":"977242f922bd.mp3","الْحَلِيبَ":"14b3bdb3baf4.mp3","بِقَشَّةٍ":"6972058fc957.mp3","طَوِيلَةٍ":"ceab28b9a86e.mp3","جِدّاً.":"af49d5b336cd.mp3","اَلْأَرْنَبُ يَقْرَأُ كِتَاباً تَحْتَ الشَّجَرَةِ الْكَبِيرَةِ.":"6b47fe4b7115.mp3","اَلْأَرْنَبُ":"1291e962faa5.mp3","يَقْرَأُ":"c68e48c7c3d3.mp3","كِتَاباً":"35eb9887696c.mp3","تَحْتَ":"42bf50b4363f.mp3","الشَّجَرَةِ":"2b7f803e90de.mp3","الْكَبِيرَةِ.":"989e81e10de9.mp3","اَلْبَطَّةُ تَلْبَسُ قُبَّعَةً صَفْرَاءَ وَتَرْقُصُ.":"ec99482a85d2.mp3","اَلْبَطَّةُ":"e8443e0efb51.mp3","تَلْبَسُ":"07fac35bd36d.mp3","قُبَّعَةً":"2a0bb5d2b368.mp3","صَفْرَاءَ":"cd6e6de6bd48.mp3","وَتَرْقُصُ.":"3193e8474aaa.mp3","اَلْقِرْدُ يَأْكُلُ خَمْسَ مَوْزَاتٍ فِي دَقِيقَةٍ وَاحِدَةٍ.":"6a9e91f7571d.mp3","اَلْقِرْدُ":"54db43465cad.mp3","يَأْكُلُ":"512756fed6cf.mp3","خَمْسَ":"c7de1a8fb9da.mp3","مَوْزَاتٍ":"11b7a714f8d8.mp3","دَقِيقَةٍ":"c26e4134fb85.mp3","وَاحِدَةٍ.":"84a06991a22a.mp3","اَلسُّلَحْفَاةُ تَجْرِي بِسُرْعَةٍ وَتَسْبِقُ السَّيَّارَةَ.":"447647520c23.mp3","اَلسُّلَحْفَاةُ":"0dbe22fd7e1a.mp3","تَجْرِي":"c4351f1c833d.mp3","بِسُرْعَةٍ":"3b2079ba6448.mp3","وَتَسْبِقُ":"bbadd348358c.mp3","السَّيَّارَةَ.":"a78e1925d30c.mp3","اَلنَّحْلَةُ تَصْنَعُ عَسَلاً لَذِيذاً مِنَ الْأَزْهَارِ.":"b23ec608ca59.mp3","اَلنَّحْلَةُ":"2bd193f15a9d.mp3","تَصْنَعُ":"31b2dd42cd76.mp3","عَسَلاً":"0f477454dc8c.mp3","لَذِيذاً":"5804e478e0e4.mp3","مِنَ":"2413f35f7b26.mp3","الْأَزْهَارِ.":"c6de4c6a3e90.mp3","اَلْحِصَانُ يَغْسِلُ أَسْنَانَهُ كُلَّ صَبَاحٍ بِالْفُرْشَاةِ.":"b8fc0c1beb1b.mp3","اَلْحِصَانُ":"3fca69f2f45e.mp3","يَغْسِلُ":"cca7c5493cbe.mp3","أَسْنَانَهُ":"4e170c65d11f.mp3","كُلَّ":"01dee79830a5.mp3","صَبَاحٍ":"60214e6418ff.mp3","بِالْفُرْشَاةِ.":"9c88da3a4c0b.mp3","اَلْبُومَةُ تَنَامُ فِي النَّهَارِ وَتَسْتَيْقِظُ فِي اللَّيْلِ.":"ac702a941326.mp3","اَلْبُومَةُ":"6c7afc37a7da.mp3","تَنَامُ":"fb269467ab30.mp3","النَّهَارِ":"94b77e4dc0ea.mp3","وَتَسْتَيْقِظُ":"746f68b14bc6.mp3","اللَّيْلِ.":"7b932692a024.mp3","اَلثَّعْلَبُ يَخْتَبِئُ وَرَاءَ الشَّجَرَةِ وَيَضْحَكُ.":"29118f07f2cc.mp3","اَلثَّعْلَبُ":"a4c13b04568a.mp3","يَخْتَبِئُ":"bb933e5599a8.mp3","وَرَاءَ":"82801abb5584.mp3","وَيَضْحَكُ.":"de33ecc8cf43.mp3","اَلزَّرَافَةُ تَأْكُلُ أَوْرَاقَ الشَّجَرَةِ الْعَالِيَةِ بِسُهُولَةٍ.":"fc007a32bf87.mp3","اَلزَّرَافَةُ":"d2f8a69601e8.mp3","تَأْكُلُ":"e94c6318da9b.mp3","أَوْرَاقَ":"93e342439e19.mp3","الْعَالِيَةِ":"007575632682.mp3","بِسُهُولَةٍ.":"716eeea7c1c8.mp3","اَلدَّجَاجَةُ تَبِيضُ بَيْضَةً زَرْقَاءَ كَبِيرَةً.":"cee28b83ae1c.mp3","اَلدَّجَاجَةُ":"cda66df3ff0e.mp3","تَبِيضُ":"67f9fd7f01d0.mp3","بَيْضَةً":"968a7ba1c5d5.mp3","زَرْقَاءَ":"63985a17283b.mp3","كَبِيرَةً.":"185f03e0cc7b.mp3","اَلْكَلْبُ يَحْمِلُ الْحَقِيبَةَ وَيَذْهَبُ إِلَى الْمَدْرَسَةِ.":"d3d136eeb462.mp3","اَلْكَلْبُ":"589c69b2146e.mp3","يَحْمِلُ":"3c15fa50ca03.mp3","الْحَقِيبَةَ":"d2ef7e731f35.mp3","وَيَذْهَبُ":"8b1e3c223238.mp3","إِلَى":"66010396fe12.mp3","الْمَدْرَسَةِ.":"2a3da33168b0.mp3","اَلْفَرَاشَةُ تَطِيرُ مِنْ زَهْرَةٍ إِلَى زَهْرَةٍ بِهُدُوءٍ.":"e90a5e61fdcd.mp3","اَلْفَرَاشَةُ":"b8e2db704cec.mp3","مِنْ":"45ece67b1666.mp3","زَهْرَةٍ":"d4c114cfc5a7.mp3","بِهُدُوءٍ.":"680a91820d06.mp3","اَلْأَسَدُ يَخَافُ مِنَ الْفَأْرِ الصَّغِيرِ وَيَهْرُبُ.":"4383a9fc9c33.mp3","اَلْأَسَدُ":"973acb76d458.mp3","يَخَافُ":"e4645921fa44.mp3","الْفَأْرِ":"7ba47e4cf453.mp3","الصَّغِيرِ":"b0b5f238736a.mp3","وَيَهْرُبُ.":"c55391912876.mp3","اَلْبَقَرَةُ تُعْطِينَا الْحَلِيبَ كُلَّ يَوْمٍ.":"6ba7d13ff2c0.mp3","اَلْبَقَرَةُ":"035cb43c9e6f.mp3","تُعْطِينَا":"eaffbbce89d5.mp3","يَوْمٍ.":"4b499dff844c.mp3","اَلطَّائِرُ يَبْنِي عُشَّهُ فَوْقَ غُصْنِ الشَّجَرَةِ.":"afee86be726b.mp3","اَلطَّائِرُ":"f786da4069a8.mp3","يَبْنِي":"503001f3a81c.mp3","عُشَّهُ":"645a765b291f.mp3","غُصْنِ":"4b33f4f7f209.mp3","الشَّجَرَةِ.":"ed2b7fbe7993.mp3","اَلدُّبُّ يَنَامُ طَوِيلاً فِي الشِّتَاءِ الْبَارِدِ.":"127a8c01181c.mp3","اَلدُّبُّ":"97d32a739b3e.mp3","يَنَامُ":"d039d15493f3.mp3","طَوِيلاً":"ccc2c56a1f82.mp3","الشِّتَاءِ":"ab8e82865528.mp3","الْبَارِدِ.":"a16469af3b9b.mp3","اَلْخَرُوفُ يَلْعَبُ بِالْكُرَةِ مَعَ الْأَرْنَبِ فِي الْحَقْلِ.":"6d31ff672e90.mp3","اَلْخَرُوفُ":"460cbdbad91d.mp3","يَلْعَبُ":"9af62f574d28.mp3","بِالْكُرَةِ":"73a07631d367.mp3","مَعَ":"dfc64fe1dccb.mp3","الْأَرْنَبِ":"7d1d9bb46ccc.mp3","الْحَقْلِ.":"082b71988112.mp3","اَلْقَمَرُ يَظْهَرُ فِي السَّمَاءِ عِنْدَمَا يَأْتِي اللَّيْلُ.":"fa958d1aa347.mp3","اَلْقَمَرُ":"bd7285124946.mp3","يَظْهَرُ":"8b716e80d82d.mp3","السَّمَاءِ":"ff963014ec33.mp3","عِنْدَمَا":"6112fbfff191.mp3","يَأْتِي":"fe6947598471.mp3","اللَّيْلُ.":"2e9ba77937e0.mp3","اَلْمَطَرُ يَسْقُطُ عَلَى الْأَزْهَارِ فَتَكْبَرُ وَتَبْتَسِمُ.":"8ffe6a61b2a6.mp3","اَلْمَطَرُ":"e29308b2381c.mp3","يَسْقُطُ":"f437d435e99f.mp3","عَلَى":"452a5d58c427.mp3","الْأَزْهَارِ":"991230314b08.mp3","فَتَكْبَرُ":"58915dce119c.mp3","وَتَبْتَسِمُ.":"c6a1b17b1f92.mp3","كَانَتْ هُنَاكَ قِطَّةٌ صَغِيرَةٌ تُحِبُّ اللَّعِبَ كَثِيراً. فِي يَوْمٍ مِنَ الْأَيَّامِ وَجَدَتْ كُرَةً حَمْرَاءَ تَحْتَ الشَّجَرَةِ. رَكَلَتِ الْكُرَةَ بِقَدَمِهَا فَطَارَتْ فَوْقَ الْبَيْتِ. ضَحِكَتِ الْقِطَّةُ وَقَالَتْ: أَنَا بَطَلَةُ كُرَةِ الْقَدَمِ! وَمِنْ ذَلِكَ الْيَوْمِ صَارَتْ تَلْعَبُ بِالْكُرَةِ كُلَّ عَصْرٍ.":"0c0bd24bee08.mp3","كَانَتْ":"8d34663542d9.mp3","هُنَاكَ":"cd7d7405d0d7.mp3","قِطَّةٌ":"f609bdc4dfc3.mp3","صَغِيرَةٌ":"b8533ae4eb0f.mp3","تُحِبُّ":"873080fa6f89.mp3","اللَّعِبَ":"4470507a0f6c.mp3","كَثِيراً.":"8e54f2d103ee.mp3","يَوْمٍ":"18f16b137ea5.mp3","الْأَيَّامِ":"04cb606492d9.mp3","وَجَدَتْ":"bd7bf34d1699.mp3","كُرَةً":"66ea9bb41010.mp3","رَكَلَتِ":"4f4d4f855d6a.mp3","الْكُرَةَ":"2d96687a0824.mp3","بِقَدَمِهَا":"924ab61e5a2c.mp3","فَطَارَتْ":"f62e0d1ebf6e.mp3","الْبَيْتِ.":"cc3ec730b3a2.mp3","ضَحِكَتِ":"e6ccb4f7646d.mp3","الْقِطَّةُ":"cd7ffda4a04b.mp3","وَقَالَتْ:":"f214d7c41002.mp3","أَنَا":"77317e275347.mp3","بَطَلَةُ":"f45b152ed5d7.mp3","كُرَةِ":"17eb083655f4.mp3","الْقَدَمِ!":"1071d4972d8f.mp3","وَمِنْ":"cfc35f7d883e.mp3","ذَلِكَ":"ce6f1a7082d6.mp3","الْيَوْمِ":"0d00105a41ad.mp3","صَارَتْ":"56e5589d52a0.mp3","تَلْعَبُ":"bccef0b65769.mp3","عَصْرٍ.":"dd57d43eb3d4.mp3","فِي الْبَحْرِ الْأَزْرَقِ عَاشَتْ سَمَكَةٌ صَغِيرَةٌ اسْمُهَا لُؤْلُؤَةُ. كَانَتْ لُؤْلُؤَةُ تُحِبُّ الْقِرَاءَةَ أَكْثَرَ مِنَ السِّبَاحَةِ. كُلَّ يَوْمٍ تَجْلِسُ قُرْبَ الصَّخْرَةِ وَتَقْرَأُ قِصَّةً جَدِيدَةً. سَأَلَهَا السَّرَطَانُ: مَاذَا تَقْرَئِينَ الْيَوْمَ يَا لُؤْلُؤَةُ؟ قَالَتْ بِفَرَحٍ: قِصَّةً عَنْ سَمَكَةٍ تَطِيرُ إِلَى الْقَمَرِ!":"ed97eeda7b9d.mp3","الْبَحْرِ":"6a907460df6d.mp3","الْأَزْرَقِ":"c390f2dcedc0.mp3","عَاشَتْ":"f65adaa2b4b3.mp3","سَمَكَةٌ":"e738d0f3937b.mp3","اسْمُهَا":"097dd4c7a0a2.mp3","لُؤْلُؤَةُ.":"888b256623a7.mp3","لُؤْلُؤَةُ":"434a1027419f.mp3","الْقِرَاءَةَ":"c550e34eccd6.mp3","أَكْثَرَ":"f40d83c08b74.mp3","السِّبَاحَةِ.":"c9aca4f8a04d.mp3","تَجْلِسُ":"e3c3d990249a.mp3","قُرْبَ":"9fe97cf3c8bb.mp3","الصَّخْرَةِ":"ad8ab4fc0975.mp3","وَتَقْرَأُ":"f22fd98254c9.mp3","قِصَّةً":"e35b2eb724c6.mp3","جَدِيدَةً.":"38fc6544a83a.mp3","سَأَلَهَا":"763c028d9c96.mp3","السَّرَطَانُ:":"5ef6c981809d.mp3","مَاذَا":"d64b5d7a98b8.mp3","تَقْرَئِينَ":"c80512f95895.mp3","الْيَوْمَ":"d4424cd307b4.mp3","يَا":"43f41f7a6833.mp3","لُؤْلُؤَةُ؟":"ae1eb34ad0ff.mp3","قَالَتْ":"0e67cbd6524b.mp3","بِفَرَحٍ:":"defa64cb861d.mp3","عَنْ":"883beb6f61c3.mp3","سَمَكَةٍ":"cca4ba366ea3.mp3","الْقَمَرِ!":"2cccf1b18c05.mp3","زَرَعَ الْأَرْنَبُ جَزَرَةً فِي حَدِيقَتِهِ الصَّغِيرَةِ. كُلَّ صَبَاحٍ كَانَ يَسْقِيهَا الْمَاءَ وَيُغَنِّي لَهَا. كَبِرَتِ الْجَزَرَةُ وَكَبِرَتْ حَتَّى صَارَتْ أَطْوَلَ مِنَ الْأَرْنَبِ! دَعَا الْأَرْنَبُ أَصْدِقَاءَهُ لِيَأْكُلُوا مَعَهُ الْجَزَرَةَ الْعِمْلَاقَةَ. أَكَلَ الْجَمِيعُ وَشَبِعُوا، وَبَقِيَ مِنْهَا الْكَثِيرُ لِلْغَدِ.":"451e5ae79848.mp3","زَرَعَ":"62c340a04921.mp3","الْأَرْنَبُ":"449d30b1e231.mp3","جَزَرَةً":"3f6949081f15.mp3","حَدِيقَتِهِ":"48190da3af4a.mp3","الصَّغِيرَةِ.":"7870b5512307.mp3","كَانَ":"3f58fa51cfca.mp3","يَسْقِيهَا":"97f6b1d9b6a9.mp3","الْمَاءَ":"4eba9664817d.mp3","وَيُغَنِّي":"42b6ce3640bb.mp3","لَهَا.":"74978c193fb2.mp3","كَبِرَتِ":"c015d2bc3503.mp3","الْجَزَرَةُ":"32321f62076d.mp3","وَكَبِرَتْ":"963b3fff567f.mp3","حَتَّى":"3eb8a960231f.mp3","أَطْوَلَ":"db0184844860.mp3","الْأَرْنَبِ!":"f1f9095e78f3.mp3","دَعَا":"df4d5ef0a4c8.mp3","أَصْدِقَاءَهُ":"abe7104cfe16.mp3","لِيَأْكُلُوا":"5dd4897cd0e5.mp3","مَعَهُ":"7cbfc7a7eef5.mp3","الْجَزَرَةَ":"1b6e47a15938.mp3","الْعِمْلَاقَةَ.":"772a0ad45c1b.mp3","أَكَلَ":"783cd38be9d8.mp3","الْجَمِيعُ":"e4231a489bb2.mp3","وَشَبِعُوا،":"0defcbee7e1d.mp3","وَبَقِيَ":"0f4bc796edce.mp3","مِنْهَا":"b0a7933fe7cf.mp3","الْكَثِيرُ":"af1bcdb37290.mp3","لِلْغَدِ.":"9647b4a8be0b.mp3","أَهْلاً ايلين، هَيّا نَلْعَبُ وَنَقْرَأُ مَعاً":"46c92a188f6c.mp3"};
+/*AUDIO_MAP_END*/
+const VOICE_TEST_TEXT="أَهْلاً ايلين، هَيّا نَلْعَبُ وَنَقْرَأُ مَعاً";
 
 const CHILDREN={aylin:{name:"ايلين",fem:true},omar:{name:"عمر",fem:false}};
 let child="aylin", game=null, round=0, score=0, tries=0, deck=[], current=null, built="", tiles=[], story=null, storyQ=0;
@@ -201,35 +205,45 @@ function setChild(c){child=c;
 function fixGender(){if(CHILDREN[child].fem)return;const c=$("card");
  c.innerHTML=c.innerHTML.replace(/اِسْمَعِي/g,"اِسْمَعْ").replace(/رَتِّبِي/g,"رَتِّبْ").replace(/اِخْتارِي/g,"اِخْتَرْ");}
 function goHome(){game=null;$("play").classList.remove("on");$("home").classList.add("on");refreshStars();}
-/* sound: speak the fully vowelized text as-is (tashkeel kept) so the
-   voice pronounces the exact vowels the child is learning to read. */
-let arVoice=null;
-function voiceScore(v){const lang=(v.lang||"").toLowerCase().replace(/_/g,"-"),name=(v.name||"").toLowerCase();
- if(!/^ar(-|$)/.test(lang))return -1;
- let sc={"ar-sa":100,"ar-eg":90,"ar-ae":85,"ar-jo":80,"ar-lb":75}[lang]||60;
- if(/compact/.test(name))sc-=25;
- if(/enhanced|premium|neural|natural/.test(name))sc+=10;
- if(v.localService)sc+=2;
- return sc;}
-function findVoice(){try{const vs=speechSynthesis.getVoices();
- arVoice=vs.map(v=>[voiceScore(v),v]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]).map(x=>x[1])[0]||null;
- document.querySelectorAll(".sound").forEach(b=>b.style.display=arVoice?"":"none");}catch(e){arVoice=null;}
- return arVoice;}
-if("speechSynthesis" in window){findVoice();
- if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",findVoice);
- else speechSynthesis.onvoiceschanged=findVoice;}
-function speak(text,slow){if(!("speechSynthesis" in window))return;
- if(!arVoice)findVoice();
- if(!arVoice)return;
- try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);
- u.voice=arVoice;u.lang=arVoice.lang;u.rate=slow?0.75:0.85;u.pitch=1;speechSynthesis.speak(u);}catch(e){}}
+/* sound: pre-recorded clips (audio/*.mp3, generated by make_audio.py with
+   the history-channel voice) because device Arabic TTS pronounces wrong.
+   speechSynthesis remains only as a fallback for strings with no clip. */
+let curAudio=null;
+function speak(text,slow){
+ const file=AUDIO_MAP[text];
+ if(file){
+  try{
+   if(curAudio)curAudio.pause();
+   const a=new Audio("audio/"+file);curAudio=a;
+   a.playbackRate=slow?0.92:1;
+   const pr=a.play();
+   if(pr&&pr.catch){const handled=pr.catch(()=>speakFallback(text,slow));handled.catch(()=>{});return handled;}
+   return Promise.resolve();
+  }catch(e){/* fall through to device voice */}
+ }
+ return speakFallback(text,slow);}
+function speakFallback(text,slow){
+ return new Promise((resolve,reject)=>{
+  if(!("speechSynthesis" in window))return reject(new Error("no speechSynthesis"));
+  try{
+   const vs=speechSynthesis.getVoices();
+   const v=vs.find(x=>/^ar[-_]/i.test(x.lang))||vs.find(x=>/^ar/i.test(x.lang));
+   speechSynthesis.cancel();
+   const u=new SpeechSynthesisUtterance(text);
+   if(v){u.voice=v;u.lang=v.lang;}
+   u.rate=slow?0.75:0.85;u.pitch=1;
+   u.onstart=()=>resolve();u.onerror=()=>reject(new Error("speechSynthesis error"));
+   speechSynthesis.speak(u);
+   setTimeout(resolve,600); /* some browsers never fire onstart */
+  }catch(e){reject(e);}});}
 function testVoice(){const note=$("voice-note");
- if(!("speechSynthesis" in window)||!findVoice()){
-  note.textContent="لا يوجد صوت عربي في هذا الجهاز. لإضافته على الآيباد: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية، ثم اختر صوتاً ونزّله.";
-  note.style.display="block";return;}
- note.textContent="الصوت المستخدم: "+arVoice.name+" ("+arVoice.lang+")";
+ note.textContent="جارٍ تشغيل الصوت التجريبي...";
  note.style.display="block";
- speak("أَهْلاً ايلين، هَيّا نَلْعَبُ وَنَقْرَأُ مَعاً");}
+ speak(VOICE_TEST_TEXT).then(()=>{
+  note.textContent="إذا سمعتم جملة الترحيب فالصوت يعمل 🔊";
+ }).catch(()=>{
+  note.textContent="تعذّر تشغيل الصوت. تأكدوا أن صوت الجهاز غير مكتوم ثم حاولوا مرة أخرى.";
+ });}
 function wordSpans(text){return text.split(" ").map(w=>'<span class="w" onclick="speak(this.textContent,true)">'+w+"</span>").join(" ");}
 function confetti(){const em=["⭐","🎉","🌟","🎈","✨"];
  for(let i=0;i<22;i++){const d=document.createElement("div");d.className="confetti";d.textContent=pick(em);
@@ -269,7 +283,7 @@ function nextG1(){if(round>=deck.length)return finish();dots(deck.length);refres
   '<div class="prompt">مَا اسْمُ هَذِهِ الصُّورَةِ؟</div><div class="choices">'+
   opts.map(w=>'<button class="choice" data-ok="'+(w===current?1:0)+'" onclick="ansG1(this)">'+w[1]+"</button>").join("")+
   '</div><button class="sound" onclick="speak(\''+current[1]+'\',true)">🔊 اِسْمَعِي الْكَلِمَةَ</button><div class="feedback" id="fb"></div>';
- fixGender();findVoice();}
+ fixGender();}
 function ansG1(el){if(el.dataset.ok==="1"){el.classList.add("right");speak(current[1],true);correct(nextG1);}
  else wrong(el,()=>document.querySelector('.choice[data-ok="1"]').classList.add("hint"));}
 /* game 2 */
@@ -282,7 +296,7 @@ function nextG2(){if(round>=deck.length)return finish();dots(deck.length);refres
   '<div class="slots" id="slots">؟</div><div class="tiles">'+
   tiles.map((t,i)=>'<button class="tile" id="tile-'+i+'" onclick="tapTile('+i+')">'+t.ch+"</button>").join("")+
   '</div><button class="sound" onclick="speak(\''+current[1]+'\',true)">🔊 اِسْمَعِي الْكَلِمَةَ</button><div class="feedback" id="fb"></div>';
- fixGender();findVoice();}
+ fixGender();}
 function tapTile(i){const t=tiles[i],want=current[2][built.length];
  if(t.ch===want){t.used=true;built+=t.ch;$("tile-"+i).classList.add("used");
   $("slots").textContent=built;
@@ -298,7 +312,7 @@ function nextG3(){if(round>=deck.length)return finish();dots(deck.length);refres
   '<div class="prompt">'+current.q+'</div><div class="choices">'+
   shuffle(opts).map(o=>'<button class="choice" data-ok="'+(o.ok?1:0)+'" onclick="ansChoice(this,nextG3)">'+o.t+"</button>").join("")+
   '</div><div class="feedback" id="fb"></div>';
- fixGender();findVoice();}
+ fixGender();}
 function ansChoice(el,next){if(el.dataset.ok==="1"){el.classList.add("right");correct(next);}
  else wrong(el,()=>document.querySelector('.choice[data-ok="1"]').classList.add("hint"));}
 /* game 4 */
@@ -311,7 +325,7 @@ function openStory(i){story=STORIES[i];storyQ=0;score=0;refreshStars();
   '<div class="story-text">'+story.lines.map(l=>"<p>"+wordSpans(l)+"</p>").join("")+"</div>"+
   '<button class="sound" onclick="speak(story.lines.join(\' \'))">🔊 اِسْمَعِي الْقِصَّةَ</button><br>'+
   '<button class="next-btn" onclick="nextStoryQ()">أَسْئِلَةُ الْقِصَّةِ ❓</button>';
- fixGender();findVoice();}
+ fixGender();}
 function nextStoryQ(){if(storyQ>=story.qs.length)return finish();
  const q=story.qs[storyQ];dots(story.qs.length);round=storyQ;dots(story.qs.length);
  const opts=q.c.map((t,i)=>({t:t,ok:i===q.a}));
