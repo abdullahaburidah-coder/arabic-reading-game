@@ -63,6 +63,8 @@ h1{margin:0;font-size:2.2rem;color:#6a3df0}
 .confetti{position:fixed;top:-40px;font-size:2rem;pointer-events:none;z-index:50;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(340deg);opacity:.2}}
 .parent-note{text-align:center;color:#8a97ad;font-size:.85rem;margin-top:26px;line-height:1.7}
+.voice-test{font:inherit;font-size:.85rem;border:1px solid #d9ccff;background:#fff;color:#6a3df0;border-radius:999px;padding:4px 14px;cursor:pointer;margin-inline-start:8px}
+.voice-note{display:none;text-align:center;color:#8a5a00;background:#fff7e0;border:1px solid #ffd98a;border-radius:14px;font-size:.9rem;line-height:1.8;padding:8px 14px;margin:10px auto 0;max-width:560px}
 @media(max-width:560px){.big-emoji{font-size:5.4rem}.sentence{font-size:1.65rem}.choice{font-size:1.6rem}h1{font-size:1.8rem}}
 </style>
 </head>
@@ -85,7 +87,8 @@ h1{margin:0;font-size:2.2rem;color:#6a3df0}
 <button class="game-card c3" onclick="startGame('g3')"><span class="icon">📖</span><span class="t">اِقْرَأْ وَاخْتَرْ</span><span class="d">جُمَلٌ مُضْحِكَةٌ وَأَسْئِلَةٌ سَهْلَةٌ</span><span class="st" id="stars-g3"></span></button>
 <button class="game-card c4" onclick="startGame('g4')"><span class="icon">🌟</span><span class="t">قِصَّةٌ قَصِيرَةٌ</span><span class="d">اِقْرَأِي الْقِصَّةَ وَأَجِيبِي عَنِ الْأَسْئِلَةِ</span><span class="st" id="stars-g4"></span></button>
 </div>
-<p class="parent-note">للأهل: اضغطوا على أي كلمة لسماع نطقها (حسب توفر صوت عربي في الجهاز). النجوم تُحفظ على هذا الجهاز لكل طفل.</p>
+<p class="parent-note">للأهل: اضغطوا على أي كلمة لسماع نطقها (حسب توفر صوت عربي في الجهاز). النجوم تُحفظ على هذا الجهاز لكل طفل.<button class="voice-test" onclick="testVoice()">🔊 اختبار الصوت</button></p>
+<div class="voice-note" id="voice-note"></div>
 </section>
 
 <section id="play" class="screen">
@@ -198,15 +201,36 @@ function setChild(c){child=c;
 function fixGender(){if(CHILDREN[child].fem)return;const c=$("card");
  c.innerHTML=c.innerHTML.replace(/اِسْمَعِي/g,"اِسْمَعْ").replace(/رَتِّبِي/g,"رَتِّبْ").replace(/اِخْتارِي/g,"اِخْتَرْ");}
 function goHome(){game=null;$("play").classList.remove("on");$("home").classList.add("on");refreshStars();}
-/* sound */
+/* sound: speak the fully vowelized text as-is (tashkeel kept) so the
+   voice pronounces the exact vowels the child is learning to read. */
 let arVoice=null;
-function findVoice(){try{const vs=speechSynthesis.getVoices();arVoice=vs.find(v=>/^ar/i.test(v.lang))||null;
- document.querySelectorAll(".sound").forEach(b=>b.style.display=arVoice?"":"none");}catch(e){arVoice=null;}}
-if("speechSynthesis" in window){findVoice();speechSynthesis.onvoiceschanged=findVoice;}
-function speak(text){if(!("speechSynthesis" in window)||!arVoice)return;
- try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/[ً-ٰٟ]/g,""));
- u.voice=arVoice;u.lang=arVoice.lang;u.rate=.82;speechSynthesis.speak(u);}catch(e){}}
-function wordSpans(text){return text.split(" ").map(w=>'<span class="w" onclick="speak(this.textContent)">'+w+"</span>").join(" ");}
+function voiceScore(v){const lang=(v.lang||"").toLowerCase().replace(/_/g,"-"),name=(v.name||"").toLowerCase();
+ if(!/^ar(-|$)/.test(lang))return -1;
+ let sc={"ar-sa":100,"ar-eg":90,"ar-ae":85,"ar-jo":80,"ar-lb":75}[lang]||60;
+ if(/compact/.test(name))sc-=25;
+ if(/enhanced|premium|neural|natural/.test(name))sc+=10;
+ if(v.localService)sc+=2;
+ return sc;}
+function findVoice(){try{const vs=speechSynthesis.getVoices();
+ arVoice=vs.map(v=>[voiceScore(v),v]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]).map(x=>x[1])[0]||null;
+ document.querySelectorAll(".sound").forEach(b=>b.style.display=arVoice?"":"none");}catch(e){arVoice=null;}
+ return arVoice;}
+if("speechSynthesis" in window){findVoice();
+ if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",findVoice);
+ else speechSynthesis.onvoiceschanged=findVoice;}
+function speak(text,slow){if(!("speechSynthesis" in window))return;
+ if(!arVoice)findVoice();
+ if(!arVoice)return;
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);
+ u.voice=arVoice;u.lang=arVoice.lang;u.rate=slow?0.75:0.85;u.pitch=1;speechSynthesis.speak(u);}catch(e){}}
+function testVoice(){const note=$("voice-note");
+ if(!("speechSynthesis" in window)||!findVoice()){
+  note.textContent="لا يوجد صوت عربي في هذا الجهاز. لإضافته على الآيباد: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية، ثم اختر صوتاً ونزّله.";
+  note.style.display="block";return;}
+ note.textContent="الصوت المستخدم: "+arVoice.name+" ("+arVoice.lang+")";
+ note.style.display="block";
+ speak("أَهْلاً ايلين، هَيّا نَلْعَبُ وَنَقْرَأُ مَعاً");}
+function wordSpans(text){return text.split(" ").map(w=>'<span class="w" onclick="speak(this.textContent,true)">'+w+"</span>").join(" ");}
 function confetti(){const em=["⭐","🎉","🌟","🎈","✨"];
  for(let i=0;i<22;i++){const d=document.createElement("div");d.className="confetti";d.textContent=pick(em);
   d.style.left=(Math.random()*96)+"vw";d.style.animationDelay=(Math.random()*.5)+"s";document.body.appendChild(d);
@@ -244,9 +268,9 @@ function nextG1(){if(round>=deck.length)return finish();dots(deck.length);refres
  $("card").innerHTML='<span class="big-emoji">'+current[0]+'</span>'+
   '<div class="prompt">مَا اسْمُ هَذِهِ الصُّورَةِ؟</div><div class="choices">'+
   opts.map(w=>'<button class="choice" data-ok="'+(w===current?1:0)+'" onclick="ansG1(this)">'+w[1]+"</button>").join("")+
-  '</div><button class="sound" onclick="speak(\''+current[1]+'\')">🔊 اِسْمَعِي الْكَلِمَةَ</button><div class="feedback" id="fb"></div>';
+  '</div><button class="sound" onclick="speak(\''+current[1]+'\',true)">🔊 اِسْمَعِي الْكَلِمَةَ</button><div class="feedback" id="fb"></div>';
  fixGender();findVoice();}
-function ansG1(el){if(el.dataset.ok==="1"){el.classList.add("right");speak(current[1]);correct(nextG1);}
+function ansG1(el){if(el.dataset.ok==="1"){el.classList.add("right");speak(current[1],true);correct(nextG1);}
  else wrong(el,()=>document.querySelector('.choice[data-ok="1"]').classList.add("hint"));}
 /* game 2 */
 function nextG2(){if(round>=deck.length)return finish();dots(deck.length);refreshStars();
@@ -257,13 +281,13 @@ function nextG2(){if(round>=deck.length)return finish();dots(deck.length);refres
   '<div class="prompt">رَتِّبِ الْحُرُوفَ لِتَبْنِيَ الْكَلِمَةَ</div>'+
   '<div class="slots" id="slots">؟</div><div class="tiles">'+
   tiles.map((t,i)=>'<button class="tile" id="tile-'+i+'" onclick="tapTile('+i+')">'+t.ch+"</button>").join("")+
-  '</div><button class="sound" onclick="speak(\''+current[1]+'\')">🔊 اِسْمَعِي الْكَلِمَةَ</button><div class="feedback" id="fb"></div>';
+  '</div><button class="sound" onclick="speak(\''+current[1]+'\',true)">🔊 اِسْمَعِي الْكَلِمَةَ</button><div class="feedback" id="fb"></div>';
  fixGender();findVoice();}
 function tapTile(i){const t=tiles[i],want=current[2][built.length];
  if(t.ch===want){t.used=true;built+=t.ch;$("tile-"+i).classList.add("used");
   $("slots").textContent=built;
   if(built===current[2]){$("slots").textContent=current[1];$("slots").classList.add("pop");
-   speak(current[1]);correct(nextG2);}}
+   speak(current[1],true);correct(nextG2);}}
  else wrong($("tile-"+i),()=>{tiles.forEach((x,j)=>{if(!x.used&&x.ch===current[2][built.length])$("tile-"+j).classList.add("hint");});});}
 /* game 3 */
 function nextG3(){if(round>=deck.length)return finish();dots(deck.length);refreshStars();
